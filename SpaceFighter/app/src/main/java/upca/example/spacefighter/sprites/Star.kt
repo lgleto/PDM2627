@@ -1,18 +1,15 @@
-package upca.example.spacefighter
+package upca.example.spacefighter.sprites
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
-import java.util.Random
+import upca.example.spacefighter.gameengine.Sprite
 
 
 class Star : Sprite {
 
     var speed = 0
     var isBoosting = false
-
     val MAX_SPEED = 20
     val MIN_SPEED = 1
 

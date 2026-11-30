@@ -1,4 +1,4 @@
-package upca.example.spacefighter
+package upca.example.spacefighter.gameengine
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -47,10 +47,13 @@ abstract class Sprite {
                 paint
             )
         }
+        /*
         paint.color = Color.GREEN
         paint.strokeWidth = 1.0f
         paint.style = Paint.Style.STROKE
         canvas.drawRect(collisionBox, paint)
+        */
+
     }
 
 }

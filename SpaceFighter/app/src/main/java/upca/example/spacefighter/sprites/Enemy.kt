@@ -1,8 +1,9 @@
-package upca.example.spacefighter
+package upca.example.spacefighter.sprites
 
 import android.content.Context
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
+import upca.example.spacefighter.R
+import upca.example.spacefighter.gameengine.Sprite
 
 
 class Enemy : Sprite {

@@ -1,9 +1,9 @@
-package upca.example.spacefighter
+package upca.example.spacefighter.sprites
 
 import android.content.Context
-import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
+import upca.example.spacefighter.R
+import upca.example.spacefighter.gameengine.Sprite
 
 class Player : Sprite {
 
@@ -24,22 +24,19 @@ class Player : Sprite {
             R.drawable.player
         )
 
-        this.width = width
-        this.height = height
-
         x = 75
         y = 50
     }
 
     override fun update(){
-        if(isBoosting) speed +=2
-        else speed -= 5
-        if (speed < MIN_SPEED) speed = MIN_SPEED
-        if (speed > MAX_SPEED) speed = MAX_SPEED
-
-        y -= speed + GRAVITY
-        if (y > height - bitmap!!.height) y = height - bitmap!!.height
-        if (y < 0) y = 0
+        //if(isBoosting) speed +=2
+        //else speed -= 5
+        //if (speed < MIN_SPEED) speed = MIN_SPEED
+        //if (speed > MAX_SPEED) speed = MAX_SPEED
+//
+        //y -= speed + GRAVITY
+        //if (y > height - bitmap!!.height) y = height - bitmap!!.height
+        //if (y < 0) y = 0
 
         super.update()
     }

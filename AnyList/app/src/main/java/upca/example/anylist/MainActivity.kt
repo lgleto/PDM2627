@@ -22,6 +22,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
+import dagger.hilt.android.AndroidEntryPoint
 import upca.example.anylist.ui.home.KartView
 import upca.example.anylist.ui.login.LoginView
 import upca.example.anylist.ui.theme.AnyListTheme
@@ -31,6 +32,8 @@ import upca.example.myshoppinglist.ui.home.kart.AddKartView
 import upca.example.anylist.ui.home.kartdetail.AddProductView
 
 const val TAG = "AnyList"
+
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
