@@ -25,15 +25,16 @@ import androidx.navigation.compose.rememberNavController
 import upca.example.anylist.ui.theme.AnyListTheme
 import upca.example.myshoppinglist.ui.home.kart.AddProductViewModel
 
+import upca.example.anylist.repositories.fakes.FakeProductRepository
+
 @Composable
 fun AddProductView(
     modifier: Modifier = Modifier,
     navController: NavController = rememberNavController(),
     kartId : String,
     productId : String? = null,
+    viewModel : AddProductViewModel = hiltViewModel()
 ){
-
-    val viewModel : AddProductViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     val isEdit = productId != null
@@ -95,9 +96,11 @@ fun AddProductView(
 @Preview(showBackground = true)
 @Composable
 fun AddProductViewPreview() {
-    AnyListTheme  {
+    AnyListTheme {
         AddProductView(
-            kartId = ""
+            kartId = "1",
+            productId = "p1",
+            viewModel = AddProductViewModel(FakeProductRepository())
         )
     }
 }

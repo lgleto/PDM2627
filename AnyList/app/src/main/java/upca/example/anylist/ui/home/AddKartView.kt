@@ -21,13 +21,14 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import upca.example.anylist.ui.theme.AnyListTheme
 
+import upca.example.anylist.repositories.fakes.FakeKartRepository
+
 @Composable
 fun AddKartView(
     modifier: Modifier = Modifier,
     navController: NavController = rememberNavController(),
+    viewModel: AddKartViewModel = hiltViewModel()
 ){
-
-    val viewModel : AddKartViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     Column(
@@ -70,7 +71,9 @@ fun AddKartView(
 @Preview(showBackground = true)
 @Composable
 fun AddKartViewPreview() {
-    AnyListTheme () {
-        AddKartView()
+    AnyListTheme {
+        AddKartView(
+            viewModel = AddKartViewModel(FakeKartRepository())
+        )
     }
 }

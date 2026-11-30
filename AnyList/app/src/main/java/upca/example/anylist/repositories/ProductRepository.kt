@@ -9,10 +9,18 @@ import kotlinx.coroutines.tasks.await
 import upca.example.anylist.models.Product
 import javax.inject.Inject
 
-class ProductRepository @Inject constructor(
+interface ProductRepository {
+    fun fetchProducts(kartId: String): Flow<ResultWrapper<List<Product>>>
+    fun fetchProduct(kartId: String, productId: String): Flow<ResultWrapper<Product>>
+    fun addProduct(kartId: String, product: Product, productId: String? = null): Flow<ResultWrapper<Unit>>
+    fun updateProduct(kartId: String, productId: String, checked: Boolean): Flow<ResultWrapper<Unit>>
+}
+
+class ProductRepositoryImpl @Inject constructor(
     private val db: FirebaseFirestore
-) {
-    fun fetchProducts(kartId: String): Flow<ResultWrapper<List<Product>>> = flow {
+) : ProductRepository {
+
+    override fun fetchProducts(kartId: String): Flow<ResultWrapper<List<Product>>> = flow {
         try {
             emit(ResultWrapper.Loading())
             db.collection("karts")
@@ -33,7 +41,7 @@ class ProductRepository @Inject constructor(
         }
     }.flowOn(Dispatchers.IO)
 
-    fun fetchProduct(kartId: String, productId: String): Flow<ResultWrapper<Product>> = flow {
+    override fun fetchProduct(kartId: String, productId: String): Flow<ResultWrapper<Product>> = flow {
         try {
             emit(ResultWrapper.Loading())
             val doc = db.collection("karts")
@@ -55,7 +63,7 @@ class ProductRepository @Inject constructor(
         }
     }.flowOn(Dispatchers.IO)
 
-    fun addProduct(kartId: String, product: Product, productId: String? = null): Flow<ResultWrapper<Unit>> = flow {
+    override fun addProduct(kartId: String, product: Product, productId: String?): Flow<ResultWrapper<Unit>> = flow {
         try {
             emit(ResultWrapper.Loading())
             val collection = db.collection("karts")
@@ -73,7 +81,7 @@ class ProductRepository @Inject constructor(
         }
     }.flowOn(Dispatchers.IO)
 
-    fun updateProduct(kartId: String, productId: String, checked: Boolean): Flow<ResultWrapper<Unit>> = flow {
+    override fun updateProduct(kartId: String, productId: String, checked: Boolean): Flow<ResultWrapper<Unit>> = flow {
         try {
             emit(ResultWrapper.Loading())
             db.collection("karts")

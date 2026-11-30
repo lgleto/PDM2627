@@ -22,14 +22,16 @@ import androidx.navigation.compose.rememberNavController
 import upca.example.anylist.Screen
 import upca.example.anylist.ui.theme.AnyListTheme
 
+import upca.example.anylist.repositories.fakes.FakeKartRepository
+import upca.example.anylist.repositories.fakes.FakeProductRepository
+
 @Composable
 fun KartDetailView(
     modifier: Modifier = Modifier,
     navController: NavController = rememberNavController(),
-    kartId : String
+    kartId : String,
+    viewModel : KartDetailViewModel = hiltViewModel()
 ){
-
-    val viewModel : KartDetailViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     LaunchedEffect(kartId) {
@@ -94,9 +96,13 @@ fun KartDetailView(
 @Preview(showBackground = true)
 @Composable
 fun KartViewPreview() {
-    AnyListTheme  {
+    AnyListTheme {
         KartDetailView(
-            kartId = "no id"
+            kartId = "1",
+            viewModel = KartDetailViewModel(
+                kartRepository = FakeKartRepository(),
+                productRepository = FakeProductRepository()
+            )
         )
     }
 }

@@ -22,13 +22,14 @@ import androidx.navigation.compose.rememberNavController
 import upca.example.anylist.Screen
 import upca.example.anylist.ui.theme.AnyListTheme
 
+import upca.example.anylist.repositories.fakes.FakeLoginRepository
+
 @Composable
 fun LoginView (
     modifier: Modifier = Modifier,
-    navController : NavController = rememberNavController()
+    navController : NavController = rememberNavController(),
+    viewModel : LoginViewModel = hiltViewModel()
 ){
-
-    val viewModel : LoginViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     Column(
@@ -88,6 +89,8 @@ fun LoginView (
 @Composable
 fun LoginViewPreview(){
     AnyListTheme {
-        LoginView()
+        LoginView(
+            viewModel = LoginViewModel(FakeLoginRepository())
+        )
     }
 }

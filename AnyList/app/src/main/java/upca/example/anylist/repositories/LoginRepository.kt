@@ -11,11 +11,16 @@ import kotlinx.coroutines.tasks.await
 import upca.example.anylist.models.User
 import javax.inject.Inject
 
-class LoginRepository @Inject constructor(
+interface LoginRepository {
+    fun login(email: String, password: String): Flow<ResultWrapper<FirebaseUser>>
+}
+
+class LoginRepositoryImpl @Inject constructor(
     private val auth: FirebaseAuth,
     private val db: FirebaseFirestore
-) {
-    fun login(email: String, password: String): Flow<ResultWrapper<FirebaseUser>> = flow {
+) : LoginRepository {
+
+    override fun login(email: String, password: String): Flow<ResultWrapper<FirebaseUser>> = flow {
         try {
             emit(ResultWrapper.Loading())
             val authResult = auth.signInWithEmailAndPassword(email, password).await()

@@ -9,10 +9,16 @@ import kotlinx.coroutines.tasks.await
 import upca.example.anylist.models.User
 import javax.inject.Inject
 
-class UserRepository @Inject constructor(
+interface UserRepository {
+    fun add(userId: String, user: User): Flow<ResultWrapper<Unit>>
+    fun fetchUser(userId: String): Flow<ResultWrapper<User>>
+}
+
+class UserRepositoryImpl @Inject constructor(
     private val db: FirebaseFirestore
-) {
-    fun add(userId: String, user: User): Flow<ResultWrapper<Unit>> = flow {
+) : UserRepository {
+
+    override fun add(userId: String, user: User): Flow<ResultWrapper<Unit>> = flow {
         try {
             emit(ResultWrapper.Loading())
             db.collection("users")
@@ -25,7 +31,7 @@ class UserRepository @Inject constructor(
         }
     }.flowOn(Dispatchers.IO)
 
-    fun fetchUser(userId: String): Flow<ResultWrapper<User>> = flow {
+    override fun fetchUser(userId: String): Flow<ResultWrapper<User>> = flow {
         try {
             emit(ResultWrapper.Loading())
             db.collection("users")
