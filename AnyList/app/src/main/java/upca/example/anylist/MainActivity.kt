@@ -28,7 +28,7 @@ import upca.example.anylist.ui.login.LoginView
 import upca.example.anylist.ui.theme.AnyListTheme
 import upca.example.anylist.ui.components.MyTopBar
 import upca.example.anylist.ui.home.kartdetail.KartDetailView
-import upca.example.myshoppinglist.ui.home.kart.AddKartView
+import upca.example.anylist.ui.home.AddKartView
 import upca.example.anylist.ui.home.kartdetail.AddProductView
 
 const val TAG = "AnyList"

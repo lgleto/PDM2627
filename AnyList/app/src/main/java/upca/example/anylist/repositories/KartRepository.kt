@@ -57,4 +57,24 @@ class KartRepository @Inject constructor(
         }
     }.flowOn(Dispatchers.IO)
 
+    fun fetchKart(kartId: String): Flow<ResultWrapper<Kart>> = flow {
+        try {
+            emit(ResultWrapper.Loading())
+            db.collection("karts")
+                .document(kartId)
+                .snapshotFlow()
+                .collect { doc ->
+                    val kart = doc.toObject(Kart::class.java)
+                    kart?.id = doc.id
+                    if (kart != null) {
+                        emit(ResultWrapper.Success(kart))
+                    } else {
+                        emit(ResultWrapper.Error("Kart not found"))
+                    }
+                }
+        } catch (e: Exception) {
+            emit(ResultWrapper.Error(e.localizedMessage ?: ""))
+        }
+    }.flowOn(Dispatchers.IO)
+
 }

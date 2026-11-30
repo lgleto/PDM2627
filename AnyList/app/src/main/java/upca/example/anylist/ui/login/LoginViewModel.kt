@@ -1,15 +1,15 @@
 package upca.example.anylist.ui.login
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
-import com.google.firebase.Firebase
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.firestore
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import upca.example.anylist.TAG
-import upca.example.anylist.models.User
-
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import upca.example.anylist.repositories.LoginRepository
+import upca.example.anylist.repositories.ResultWrapper
+import javax.inject.Inject
 
 data class LoginViewState(
     val email: String = "",
@@ -18,7 +18,10 @@ data class LoginViewState(
     val error : String? = null
 )
 
-class LoginViewModel : ViewModel(){
+@HiltViewModel
+class LoginViewModel @Inject constructor(
+    private val loginRepository: LoginRepository
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginViewState())
     val uiState : StateFlow<LoginViewState> = _uiState
@@ -36,7 +39,6 @@ class LoginViewModel : ViewModel(){
     }
 
     fun login(onSuccess : ()-> Unit){
-
         if (_uiState.value.email.isEmpty()){
             _uiState.value = _uiState.value.copy(
                 error = "preencha o email"
@@ -50,45 +52,28 @@ class LoginViewModel : ViewModel(){
             return
         }
 
-        _uiState.value = _uiState.value.copy(
-            isLoading = true
-        )
-        val auth = Firebase.auth
-        auth.signInWithEmailAndPassword(
-            uiState.value.email.trim(),
-            uiState.value.password.trim())
-            .addOnCompleteListener() { task ->
-                if (task.isSuccessful) {
-                    // Sign in success, update UI with the signed-in user's information
-                    Log.d(TAG, "signInWithEmail:success")
-                    val user = auth.currentUser
-                    //val userDoc = hashMapOf(
-                    //    "name" to user?.displayName,
-                    //    "email" to user?.email,
-                    //)
-                    val userDoc = User(
-                        name = user?.displayName,
-                        email = user?.email
+        loginRepository.login(_uiState.value.email.trim(), _uiState.value.password.trim()).onEach { result ->
+            when (result) {
+                is ResultWrapper.Loading -> {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = true,
+                        error = null
                     )
-                    val db = Firebase.firestore
-                    db.collection("users")
-                        .document(user?.uid!!)
-                        .set(userDoc)
-                        .addOnSuccessListener { Log.d(TAG, "DocumentSnapshot successfully written!") }
-                        .addOnFailureListener { e -> Log.w(TAG, "Error writing document", e) }
+                }
+                is ResultWrapper.Success -> {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        error = null
+                    )
                     onSuccess()
+                }
+                is ResultWrapper.Error -> {
                     _uiState.value = _uiState.value.copy(
-                        isLoading = false
-                    )
-                } else {
-                    // If sign in fails, display a message to the user.
-                    Log.w(TAG, "signInWithEmail:failure", task.exception)
-                    _uiState.value = _uiState.value.copy(
-                        error = "Authentication failed.",
-                        isLoading = false
+                        isLoading = false,
+                        error = result.message ?: "Authentication failed."
                     )
                 }
             }
-
+        }.launchIn(viewModelScope)
     }
 }

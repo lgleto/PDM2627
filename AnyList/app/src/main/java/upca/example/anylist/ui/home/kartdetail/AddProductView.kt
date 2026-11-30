@@ -19,7 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import upca.example.anylist.ui.theme.AnyListTheme
@@ -33,7 +33,7 @@ fun AddProductView(
     productId : String? = null,
 ){
 
-    val viewModel : AddProductViewModel = viewModel()
+    val viewModel : AddProductViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     val isEdit = productId != null
