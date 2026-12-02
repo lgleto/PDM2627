@@ -1,5 +1,6 @@
 package upca.example.mynews.ui.home
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
@@ -10,6 +11,7 @@ import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
+import upca.example.mynews.helpers.AppDatabase
 import upca.example.mynews.models.Article
 
 data class ArticlesViewState (
@@ -23,7 +25,7 @@ class ArticlesViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(ArticlesViewState())
     val uiState : StateFlow<ArticlesViewState> = _uiState.asStateFlow()
 
-    fun fetchArticles(category : String = ""){
+    fun fetchArticles(context: Context, category : String = ""){
         _uiState.value = _uiState.value.copy(
             isLoading = true,
             error = null
@@ -47,7 +49,20 @@ class ArticlesViewModel : ViewModel() {
                     val articlesResult = arrayListOf<Article>()
                     for ( index in 0..<articlesJson.length()){
                         val articleJson = articlesJson.getJSONObject(index)
-                        articlesResult.add(Article.fromJson(articleJson))
+                        val article = Article.fromJson(articleJson)
+                        articlesResult.add(article)
+
+                        val articleInDb = AppDatabase
+                            .getInstance(context)
+                            ?.articleDao()
+                            ?.getByUrl(article.url)
+
+                        if (articleInDb == null){
+                            AppDatabase
+                                .getInstance(context)
+                                ?.articleDao()
+                                ?.insert(article)
+                        }
                     }
                     viewModelScope.launch(Dispatchers.Main) {
                         _uiState.value = _uiState.value.copy(

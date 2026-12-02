@@ -57,6 +57,11 @@ fun MyBottomBar (
             icon = R.drawable.robot_solid_full,
             label = "Technology",
             route = Screen.Technology.route
+        ),
+        BottomBarItem(
+            icon = R.drawable.heart_solid_full,
+            label = "Favorites",
+            route = Screen.Favorites.route
         )
     )
 

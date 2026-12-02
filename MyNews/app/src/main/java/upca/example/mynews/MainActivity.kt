@@ -25,6 +25,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import upca.example.mynews.ui.components.MyBottomBar
 import upca.example.mynews.ui.components.MyTopBar
+import upca.example.mynews.ui.favorites.ArticlesFavoriteView
 import upca.example.mynews.ui.home.ArticleDetailView
 import upca.example.mynews.ui.home.ArticlesView
 import upca.example.mynews.ui.theme.MyNewsTheme
@@ -97,6 +98,14 @@ class MainActivity : ComponentActivity() {
                                 category = "technology"
                             )
                         }
+                        composable(Screen.Favorites.route){
+                            title = "Technology"
+                            isBaseScreen = true
+                            topBarActions = {}
+                            ArticlesFavoriteView(
+                                navController = navController
+                            )
+                        }
                         composable(Screen.ArticleDetail.route){ backStackEntry ->
                             title = backStackEntry.arguments?.getString("title")?:""
                             val url = backStackEntry.arguments?.getString("url")
@@ -134,6 +143,7 @@ sealed class Screen(val route: String) {
     object Health : Screen("health")
     object Sports : Screen("sports")
     object Technology : Screen("technology")
+    object Favorites : Screen("favorites")
     object ArticleDetail : Screen("article_detail/{title}/{url}")
 }
 
