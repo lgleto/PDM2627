@@ -55,6 +55,12 @@ Ano letivo 2026/2027. Período de 16 de setembro a 25 de novembro de 2026.
 
 **Descrição:** Início de sessão com email e palavra-passe. Estado do formulário no `ViewModel`, validação dos campos e estado de carregamento. Firebase Auth para iniciar e terminar a sessão, e destino inicial conforme exista um utilizador autenticado. Cloud Firestore: escrita de um documento, consulta filtrada e escuta em tempo real com `addSnapshotListener`. Subcoleção, criação e edição de um documento, e atualização de um campo. Lista com `LazyColumn`. Navegação com argumentos de rota. Barra superior com regresso na pilha e uma ação.
 
+## 18/11/2026 — quarta-feira
+
+**Título:** Recepção de pequenos projectos.
+
+**Descrição:** Recepção de pequenos projectos.
+
 ## 25/11/2026 — quarta-feira
 
 **Título:** Repositório, Flow e injeção de dependências
