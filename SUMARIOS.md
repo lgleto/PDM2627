@@ -1,6 +1,6 @@
 # Sumários — Programação de Dispositivos Móveis
 
-Ano letivo 2026/2027. Período de 16 de setembro a 11 de novembro de 2026.
+Ano letivo 2026/2027. Período de 16 de setembro a 2 de dezembro de 2026.
 
 ## Horário
 **quarta-feira**: 14h-17h
@@ -54,3 +54,21 @@ Ano letivo 2026/2027. Período de 16 de setembro a 11 de novembro de 2026.
 **Título:** Firebase Auth, Cloud Firestore e navegação
 
 **Descrição:** Início de sessão com email e palavra-passe. Estado do formulário no `ViewModel`, validação dos campos e estado de carregamento. Firebase Auth para iniciar e terminar a sessão, e destino inicial conforme exista um utilizador autenticado. Cloud Firestore: escrita de um documento, consulta filtrada e escuta em tempo real com `addSnapshotListener`. Subcoleção, criação e edição de um documento, e atualização de um campo. Lista com `LazyColumn`. Navegação com argumentos de rota. Barra superior com regresso na pilha e uma ação.
+
+## 18/11/2026 — quarta-feira
+
+**Título:** Recepção de pequenos projectos.
+
+**Descrição:** Recepção de pequenos projectos.
+
+## 25/11/2026 — quarta-feira
+
+**Título:** Repositório, Flow e injeção de dependências
+
+**Descrição:** O `ViewModel` deixa de aceder à fonte de dados e depende de um repositório. O repositório devolve um `Flow`, emite um `ResultWrapper` (`sealed class` com Loading, Success e Error) e corre em `Dispatchers.IO`. Tarefas do Firebase suspensas com `await()`. Ouvintes convertidos em `Flow` com `callbackFlow`. Hilt com `@HiltAndroidApp`, `@Module`, `@Provides`, `@Singleton`, `@HiltViewModel` e `@Inject`. O `ViewModel` recolhe o fluxo com `onEach` e `launchIn(viewModelScope)`.
+
+## 02/12/2026 — quarta-feira
+
+**Título:** Base de dados local com Room
+
+**Descrição:** Entidade com `@Entity` e chave primária. DAO com consultas `@Query`, inserção com substituição em conflito e remoção. Conversores de coluna para gravar `Date` como inteiro. Base de dados Room com versão, instância única criada com `Room.databaseBuilder` e operações `suspend` em `Dispatchers.IO`. O resultado atualiza o `StateFlow` no dispatcher principal.
